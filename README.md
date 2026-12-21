@@ -2,7 +2,7 @@
 
 This repository holds one Nubis Weather service. The service binary is
 [podinfo](https://github.com/stefanprodan/podinfo), imported as a Go module:
-`main.go` runs the podinfo server with the forecast service's UI message, and
+`main.go` runs the podinfo server with the service's own defaults, and
 `go.mod` pins the podinfo release.
 
 The image is Alpine with the binary `/usr/local/bin/app` as its entrypoint, and
@@ -59,9 +59,9 @@ Require the new podinfo release and open a pull request:
 go get github.com/stefanprodan/podinfo/v7@v7.2.0 && go mod tidy
 ```
 
-The service's UI message default is set in `main.go` with `app.WithDefault`.
-A default for a flag that podinfo no longer has makes the binary exit with
-code 1 at start.
+The service's defaults are set in `main.go` with `app.WithDefault`, by flag
+name. A default for a flag that podinfo no longer has makes the binary exit
+with code 1 at start.
 
 ## Verify the signature
 
